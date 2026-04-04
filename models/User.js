@@ -5,6 +5,8 @@ const userSchema = new mongoose.Schema({
   email: { type: String, unique: true },
   password: String,
   mobileNo: { type: String, unique: true },
+  department: String,
+  role: { type: String, enum: ['employee', 'superadmin'], default: 'employee' },
 }, { timestamps: true });
 
 module.exports = mongoose.model("User", userSchema);

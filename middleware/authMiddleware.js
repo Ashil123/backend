@@ -14,4 +14,11 @@ const authMiddleware = (req, res, next) => {
   }
 };
 
-module.exports = authMiddleware;
+const isSuperAdmin = (req, res, next) => {
+  if (!req.user || req.user.role !== 'superadmin') {
+    return res.status(403).json({ msg: 'Access denied. Super admin required.' });
+  }
+  next();
+};
+
+module.exports = { authMiddleware, isSuperAdmin };

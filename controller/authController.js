@@ -4,13 +4,13 @@ const jwt = require("jsonwebtoken");
 // const eventBus = require("../events/eventBus");
 // const EVENTS = require("../events/event");
 
-const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "1d" });
+const generateToken = (id, role = 'employee') => {
+  return jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: "1d" });
 };
 
 // Register
 exports.register = async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, department } = req.body;
   const userExists = await User.findOne({ email });
   if (userExists) return res.status(400).json({ msg: "User exists" });
 
@@ -19,6 +19,7 @@ exports.register = async (req, res) => {
     name,
     email,
     password: hashed,
+    department,
   });
   // eventBus.emit(EVENTS.USER_REGISTERED, { user });
 
@@ -40,13 +41,20 @@ exports.login = async (req, res) => {
   res.json({
     _id: user._id,
     name: user.name || 'No Name',
-    token: generateToken(user._id),
+    role: user.role,
+    token: generateToken(user._id, user.role),
   });
 };
 
 // Protected route  
 exports.getProfile = async (req, res) => {
-  const user = await User.findOne({ _id: req.user.id });
-  //  eventBus.emit(EVENTS.POST_CREATED, { name: user?.name });
-  res.json({ msg: `Protected data for ${user?.name || 'User'}`, user: req.user, details: user });
+  const user = await User.findOne({ _id: req.user.id }).select('_id name email department role');
+  res.json({
+    _id: user._id,
+    name: user.name,
+    email: user.email,
+    department: user.department,
+    role: user.role,
+    msg: `Welcome ${user?.name || 'User'}`,
+  });
 };
