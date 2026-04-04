@@ -2,12 +2,14 @@ const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const connectDB = require("./config/db");
+require("./listeners/post.listeners");
+require("./listeners/user.listeners");
 
 // Load environment variables
 dotenv.config();
 
 // Connect to the database
-connectDB();
+connectDB()
 
 const app = express();
 
