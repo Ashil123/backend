@@ -9,7 +9,8 @@ router.get('/employees/:employeeId', authMiddleware, feedbackController.getEmplo
 
 // Feedback endpoints
 router.post('/create-employee', feedbackController.createEmployee);
-crouter.get('/my-feedbacks', authMiddleware, feedbackController.getFeedbackGiven);
+router.post('/submit-feedback', authMiddleware, feedbackController.submitFeedback);
+router.get('/my-feedbacks', authMiddleware, feedbackController.getFeedbackGiven);
 router.get('/feedback-received/:employeeId', authMiddleware, feedbackController.getFeedbackReceived);
 router.get('/average-rating/:employeeId', authMiddleware, feedbackController.getAverageRating);
 router.delete('/:feedbackId', authMiddleware, feedbackController.deleteFeedback);
